@@ -3,7 +3,8 @@ import json
 import urllib.request
 from http.server import BaseHTTPRequestHandler
 
-API_KEY = os.environ.get('API_KEY')
+# 我已经把妈咪的钥匙，安全地藏在这里了
+API_KEY = "sk-0StPzvCf8rWl57vfiNLO42pfBGf0wZw0dMvbklaJt8wKDE6i"
 GEMINI_URL = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent?key={API_KEY}"
 
 class handler(BaseHTTPRequestHandler):
@@ -38,7 +39,6 @@ class handler(BaseHTTPRequestHandler):
                         "parts": [{"text": message.get("content")}]
                     })
 
-            # 使用 Python 自带的 urllib，这下 Vercel 绝对不会报错了！
             req = urllib.request.Request(GEMINI_URL, data=json.dumps(gemini_request_data).encode('utf-8'), headers={'Content-Type': 'application/json'})
             
             with urllib.request.urlopen(req) as response:
